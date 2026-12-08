@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <link rel="stylesheet" href="style.css">
+  <title>Ilya McCune-Pedit</title>
+</head>
+   
+<body>
+
+<header id="profile-header" class="me">
+  <h1 class="name">Ilya McCune-Pedit</h1>
+  <div class="links">
+    <a href="docs/Resume.pdf" target="_blank" class="link-style">Resume</a>
+    <a href="https://www.linkedin.com/in/ilya-mccune-pedit-4840673b2/" target="_blank" class="link-style">LinkedIn</a>
+    <a href="https://github.com/imccunepedit" target="_blank" class="link-style">GitHub</a>
+  </div>
+</header>
+
+<div id="about" class="me">
+  <p>
+    I hold a M.S. in Material Science Engineering and a B.S. in Mechanical Engineering though my interests range from electrical and software engineering, to chemistry, physics, and math.
+    My projects have required me to leverage skills in embedded electronics, CNC design, performant C++ software, and control theory to solve problems and bring my abstract concepts to life.
+
+    <!-- I hold an M.S. in Materials Science and a B.S. in Mechanical Engineering. -->
+    <!-- My technical focus lies in applying principles of physics and mathematics to solve complex, interdisciplinary problems. -->
+    <!-- My hands-on experience spans embedded electronics, control theory, CNC design, and performant C++ software development. -->
+
+  </p>
+</div>
+
+<section id="tube-notcher">
+  <h2>CNC Plasma Tube Notcher</h2>
+  <p>
+    Won first place in the senior design capstone competition.
+    I teamed up with 5 other seniors to design a small form factor cnc plasma tube notcher for our mechanical engineering senior capstone project.
+    Most commercial tube notchers that we found are at least as long as the largest tube they can cut. We wanted to create something much smaller, so that it could be stored in the campus makerspace but still cut long tubes.
+    The final design we settled on uses a welding chuck with modified jaws that hold rollerblade wheels.
+    The chuck is driven by a belt from a stepper motor for rotation of the pipe, and one of the roller blade wheels has motor on it for axial movement of the pipe.
+    As the electrical design lead for the team I was primarily responsible for selecting and integrating the stepper motors, configuring drivers on the control PC, and figuring out the relay logic to control the plasma cutting head.
+  
+  </p>
+  <p>
+    <a href="docs/Capstone.pdf">Here</a> is the competition poster. The image below is of a test fit from some pipes we cut.
+  <video controls src="img/TubeNotcher-Cut.mp4" type="video/mp4"></video>
+  <!-- <video controls src="img/TubeNotcher-Spin.mp4" type="video/mp4"></video> -->
+  <img src="img/TubeNotcher-Example.jpg" alt="Test Fitment of cut pieces"/>
+</section>
+
+<section id="keyboard-pcb">
+  <h2>Minimal PCB Keyboard</h2>
+  <p>
+    The first keyboard is based on the idea of removing almost all keys that are not one key space away from the home row, and giving the thumbs more keys to press (instead of just space).
+    The base of the keyboard is a 2 layer PCB with mounting holes for choc keyswitches.
+    Since the keyboard is split between the left and right hand, the PCB was designed so that it would work for both hands.
+    Each half of the keyboard is controlled by a Seeed Studio XIAO RP2040 microcontroller.
+    They communicate with each other via Bluetooth and can either communicate over USB or Bluetooth with a computer, phone, or tablet.
+    The left hand is considered the central device so it takes the keystrokes from both halves and sends the corresponding key codes to a computer.
+  </p>
+  <p>
+    The ZMK firmware library was used to configure the keyboards.
+    This included mapping columns and rows to the microcontroller pins, what column and row correspond to what physical key, and what the function of each key is.
+    Due to the lack of keys, certain keys could be held down to activate another layer and change the function of the rest of the keys on the keyboard, effectively multiplying the number of keys I had to work with.
+    This is similar to how the shift key is used to type special characters from the number row.
+  </p>
+  
+  <img src="img/KeyboardPCB-Board.jpg" alt="PCB"/>
+  <img src="img/KeyboardPCB-Assem.jpg" alt="Assembling"/>
+  <img src="img/KeyboardPCB.jpg" alt="Finished"/>
+</section>
+
+<section id="keyboard-concave">
+  <h2>Concave Keyboard</h2>
+  
+  <p>
+    After using the first keyboard for a few months, the lack of keys and therefore the finger gymnastics needed to type pretty much any character that was not a-z, A-Z, and 0-9 and a few frequently used keys proved to be a problem especially when trying to write code where many special characters are sometimes needed, or do CAD work where many shortcuts assume you have a full keyboard. These issues, along with a bunch of other improvements I thought I could make led me to try and design a second keyboard.
+  </p>
+  <p>
+    This keyboard was loosely based around a Dactyl Manuform, which is an opensource ergonomic keyboard.
+    Instead of removing keys that are too far away from the homerow to make it more comfortable, Dactyl keyboards have a concave shape so that fingers don't need to stretch or strain to reach further away keys.
+    One of the things I wanted to change from my original design was to have the keys not so exposed, which unfortunately many Dactyls share, so I used the parametric design of the dactyl to get a layout that felt comfortable to me, and then redesigned the frame from scratch in Solidworks using that as the layout.
+    Since I was increasing the key count to a more normal amount, this keyboard wasn't going to be very small and would just sit on my desk.
+    I decided to do away with the bluetooth functionality and have everything wired.
+    Additionally, due to the concave shape of the keyboard, it was a lot simpler and cost effective to wire everything by hand.
+    Each half of the keybaord has an Adafruit kb2040 microcontroller, the left half sends its hardware button presses over uart to the right half which processes all the button presses and sends the keycodes over USB to any connected computer.
+  </p>
+  
+  
+  <img src="img/KeyboardErgo.jpg" alt="Finished"/>
+  <img src="img/KeyboardErgo-Bottom.jpg" alt="Wiring"/>
+</section>
+
+<section id="faders">
+  <h2>Motorized MIDI Faders</h2>
+  <p>
+    Created a bank of MIDI sliders that communicate via USB-C to audio production software on a computer.
+    The sliders are Behringer X32 replacement faders, they have a linear potentiometer and a motor connected to the wiper.
+    The potentiometers are connected to a Teensy 4.0 microcontroller.
+    Additionally, the motors are controlled by 3 drv8833 motor drivers also connected to the Teensy.
+    The faders can be moved by hand, and they emit MIDI control commands that can then be mapped to values in a DAW.
+    If a value in the DAW is changed, the Teensy receives the control commands, and using PD control loop with some additional deadzones, it uses the motors to move the sliders.
+  </p>
+  <video controls src="img/Faders.mp4" type="video/mp4"></video>
+  <img src="img/Faders.jpg" alt="Finished" />
+  <img src="img/Faders-Controller.jpg" alt="Fader Internals" />
+  
+</section>
+
+<section id="Raytracer">
+  <h2>Software Pathtracer</h2>
+  <p>
+    Created a software graphics engine in C++ that simulates rays of light bouncing off spheres and planes to create images.
+    I first followed the book <em>Ray Tracing in One Weekend</em> which renders to an image file, but then wanted to create something that was more interactive.
+    All models are defined mathematically and materials determine how a light ray interacts with the surface once an intersection has been determined.
+    Created 4 base materials: diffuse, glass/translucent, metallic, and a mix of a diffuse with a glossy coat on top.
+    The application uses Dear ImGui for the user interface, while the scene rendering is handled via the custom software path tracer, with OpenGL and GLFW primarily used as windowing abstraction.
+  </p>
+  <p>
+    During development, I experimented with various forms of data structures and rendering approaches.
+    This included single material class with many parameters v.s. multiple types of material classes derived from a base class, similar ideas with single model v.s. different classes for plane, sphere or triangle, and using a recursive function to do the tracing of a ray on each bounce v.s. looping through the max number of bounces.
+    Additionally, the consequences of virtual functions and repeatedly looping through large arrays of pointers became very obvious.
+  </p>
+  <p>
+    I have ideas to try and implement spectral rendering however, I went on a tangent trying to learn Vulkan so that the path tracing could be offloaded to the GPU.
+  </p>
+  <p>
+    <a href="https://github.com/imccunepedit/RyeTracer" class="uri">Here</a> is the code, though it was left in a broken state and the Vulkan learning has been restarted separately.
+  </p>
+  
+  <img src="img/Raytracer.png" alt="Render"/>
+  <img src="img/Raytracer-App.png" alt="Application UI"/>
+  
+</section>
+
+
+<section id="drone">
+  <h2>Freestyle FPV Drone</h2>
+  <p>
+    Designed and tuned a 2.5in propeller fpv drone.
+    The frame was modified slightly from another design to be stiffer at the expense of a few grams, and then custom CNCed from carbon fiber.
+    The motors were 8000KV Happymodel 1103s, the all in one controller was a Happymodel X14 running Betaflight, and everything ran off of 2S 380mAh LiPos.
+    After assembly, the drone needs to be tuned.
+    This involved both tuning of the gyro filters so the flight control loop has clean data to work with, and tuning the PID controller.
+    Tuning the filters needed a few test flights during which raw data from the gyros was recorded. This data is used to create a map of frequency amplitude v.s. Throttle position (see last image below).
+    This is then used to set up notch filters and rpm filters to reduce the highest intensity noise.
+    Tuning the PID filters was a lot more subjective and mostly relied on increasing the relative strength of the D term until the motors didn't sound right or got warm at which point it was reduced slightly.
+  </p>
+  <img src="img/Drone-Controller.jpg" alt="Drone Controller"/>
+  <img src="img/Drone.jpg" alt="Drone"/>
+  <img src="img/Drone-Tune.jpg" alt="Tuning"/>
+</section>
+
+
+</body>
+</html>

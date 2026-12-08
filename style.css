@@ -1,0 +1,112 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    color: #222;
+    background: #f5f5f5;
+}
+
+body {
+    max-width: 900px;
+    margin: auto;
+}
+
+section {
+    background: white;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 2px;
+    font-size: 1.1rem;
+    box-shadow: 0px 0px 10px 3px  rgba(0,0,0,.1)
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 30px auto auto auto;
+    border-radius: 8px;
+}
+
+video {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    margin: 30px auto auto auto;
+    border-radius: 8px;
+    background: black;
+}
+@media (max-width: 600px) {
+    body {
+        padding: 20px 10px;
+    }
+    section {
+        padding: 15px;
+        font-size: 1rem;
+    }
+    #profile-header {
+        /* On small screens, switch from side-by-side to top-to-bottom */
+        flex-direction: column;
+        /* Align everything to the left (standard for mobile) */
+        align-items: flex-start;
+    }
+
+    .links {
+        /* Make sure links stack neatly on mobile */
+        margin-top: 15px;
+        display: flex;
+        flex-wrap: wrap; /* Allows links to wrap if they run out of horizontal space */
+    }
+    
+    .links a {
+        margin-right: 15px; /* Adds horizontal spacing when stacked */
+        margin-bottom: 10px; /* Adds vertical spacing when links wrap */
+    }
+}
+.me {
+    margin: auto 20px 20px 20px; /* Space between your header and the first project card */
+}
+#profile-header {
+    display: flex;
+    /* Pushes the name to the left and the links to the right */
+    justify-content: space-between; 
+    /* Vertically centers the name and the link block */
+    align-items: center; 
+    /* margin: auto 20px 40px 20px; /\* Space between your header and the first project card *\/ */
+}
+
+.links a {
+    text-decoration: none; /* Removes default underline */
+    color: #333; /* A nice grey for the links */
+    margin-left: 20px; /* Space between the links */
+    font-weight: 500; /* Makes them stand out slightly from body text */
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.links a:hover {
+    color: #007bff; /* A professional hover color */
+    text-decoration: underline;
+}
+
+
+
+#about {
+    /* Ensure it stays within the body's horizontal limits */
+    max-width: 900px; 
+    margin: 0 auto 40px auto; /* Centers the block and adds space below it */
+    padding: 0 20px; /* This ensures it respects the body's padding */
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ddd; /* Optional: visual separator */
+}
+
+#about p {
+    font-size: 1.2rem; /* Slightly larger to make it stand out */
+    font-weight: 300; /* Lighter weight for a more "intro" feel */
+    /* color: #000; /\* A dark, strong color *\/ */
+}
